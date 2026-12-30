@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "humanity": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--package",
+        "humanity-mcp",
+        "humanity-mcp"
+      ],
+      "cwd": ".",
+      "env": {
+        "HUMANITY_ENABLE_MEMORY": "true"
+      }
+    }
+  }
+}

@@ -51,9 +51,58 @@ flowchart LR
 
 ---
 
-## Quick Start
+## Quick Install
 
-This repository is structured as a **virtual `uv` workspace** (`packages/*`). Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
+
+### Antigravity
+
+Install directly from GitHub via the `agy` CLI:
+
+```bash
+agy plugin install https://github.com/lifemate-ai/humanity-plugin
+```
+
+Or install from a local clone (`agy plugin install .`, or `.\scripts\install-antigravity.ps1` / `.\scripts\install-antigravity.ps1 -DisableMemory` on Windows).
+
+Bundled native assets: `plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, `skills/humanity-review/SKILL.md`, and `agents/blind-critic.md`.
+
+### Claude Code
+
+Install directly from GitHub in one command:
+
+```bash
+claude plugin install humanity --marketplace lifemate-ai/humanity-plugin
+```
+
+Or inside an interactive Claude Code session:
+
+```text
+/plugin install humanity --marketplace lifemate-ai/humanity-plugin
+```
+
+Bundled assets: `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `adapters/claude-code/hooks.json`, `skills/`, and `agents/blind-critic.md`.
+
+### Codex CLI
+
+Install directly from GitHub via the Codex plugin marketplace:
+
+```bash
+codex plugin marketplace add lifemate-ai/humanity-plugin
+codex plugin add humanity@lifemate-ai
+```
+
+Or register the MCP server alone without the plugin bundle:
+
+```bash
+codex mcp add humanity -- uv run --directory /path/to/humanity-plugin --frozen --package humanity-mcp humanity-mcp
+```
+
+Bundled assets: `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`, `adapters/codex/mcp.json`, `skills/`, and [`AGENTS.md`](./AGENTS.md) (see also [`adapters/codex/config.toml`](./adapters/codex/config.toml)).
+
+### Local Development
+
+This repository is structured as a **virtual `uv` workspace** (`packages/*`):
 
 ```bash
 git clone https://github.com/lifemate-ai/humanity-plugin.git
@@ -66,26 +115,6 @@ uv run ruff check .
 uv run --package humanity-mcp humanity-mcp
 uv run --package humanity-hooks humanity-hook agy pre-invocation
 ```
-
-### Antigravity
-
-Install as a global plugin (`~/.gemini/config/plugins/humanity/`):
-
-```powershell
-.\scripts\install-antigravity.ps1
-# Or disable memory if you already use another memory MCP:
-.\scripts\install-antigravity.ps1 -DisableMemory
-```
-
-Bundled native assets: `plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, `skills/humanity-review/SKILL.md`, and `agents/blind-critic.md`.
-
-### Claude Code
-
-Use this repository directly as a Claude Code plugin (`.claude-plugin/plugin.json`, `.mcp.json`, `adapters/claude-code/hooks.json`, `skills/`, `agents/blind-critic.md`).
-
-### Codex CLI
-
-Copy the `[mcp_servers.humanity]` block from [`adapters/codex/config.toml`](./adapters/codex/config.toml) into `~/.codex/config.toml` and include [`AGENTS.md`](./AGENTS.md) guidance.
 
 ---
 

@@ -51,9 +51,58 @@ flowchart LR
 
 ---
 
-## クイックスタート
+## クイックインストール
 
-このリポジトリは **仮想 `uv` workspace**（`packages/*`）として構成されています。[uv](https://docs.astral.sh/uv/) と Python 3.11 以上が必要です。
+[uv](https://docs.astral.sh/uv/) と Python 3.11 以上が必要です。
+
+### Antigravity
+
+`agy` CLI から GitHub リポジトリを直接 1 コマンドで導入できます：
+
+```bash
+agy plugin install https://github.com/lifemate-ai/humanity-plugin
+```
+
+ローカルチェックアウトからの導入は `agy plugin install .`（Windows でメモリ無効化オプションを使いたい場合は `.\scripts\install-antigravity.ps1 -DisableMemory`）も利用できます。
+
+同梱ファイル：`plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, `skills/humanity-review/SKILL.md`, `agents/blind-critic.md`
+
+### Claude Code
+
+GitHub から 1 コマンドで直接導入できます：
+
+```bash
+claude plugin install humanity --marketplace lifemate-ai/humanity-plugin
+```
+
+対話セッション内のスラッシュコマンドからも導入できます：
+
+```text
+/plugin install humanity --marketplace lifemate-ai/humanity-plugin
+```
+
+同梱ファイル：`.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `adapters/claude-code/hooks.json`, `skills/`, `agents/blind-critic.md`
+
+### Codex CLI
+
+Codex プラグインマーケットプレイス経由で GitHub から直接導入できます：
+
+```bash
+codex plugin marketplace add lifemate-ai/humanity-plugin
+codex plugin add humanity@lifemate-ai
+```
+
+MCP サーバーのみを単体登録する場合：
+
+```bash
+codex mcp add humanity -- uv run --directory /path/to/humanity-plugin --frozen --package humanity-mcp humanity-mcp
+```
+
+同梱ファイル：`.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`, `adapters/codex/mcp.json`, `skills/`, [`AGENTS.md`](./AGENTS.md)（手動設定例は [`adapters/codex/config.toml`](./adapters/codex/config.toml)）
+
+### ローカル開発
+
+このリポジトリは **仮想 `uv` workspace**（`packages/*`）として構成されています：
 
 ```bash
 git clone https://github.com/lifemate-ai/humanity-plugin.git
@@ -66,26 +115,6 @@ uv run ruff check .
 uv run --package humanity-mcp humanity-mcp
 uv run --package humanity-hooks humanity-hook agy pre-invocation
 ```
-
-### Antigravity
-
-グローバルプラグイン（`~/.gemini/config/plugins/humanity/`）へ導入するスクリプトを同梱しています：
-
-```powershell
-.\scripts\install-antigravity.ps1
-# 既存の記憶 MCP を使うためメモリ機能だけ切る場合:
-.\scripts\install-antigravity.ps1 -DisableMemory
-```
-
-同梱ファイル：`plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, `skills/humanity-review/SKILL.md`, `agents/blind-critic.md`
-
-### Claude Code
-
-このリポジトリをそのまま Claude Code プラグインとして参照できます（`.claude-plugin/plugin.json`, `.mcp.json`, `adapters/claude-code/hooks.json`, `skills/`, `agents/blind-critic.md`）。
-
-### Codex CLI
-
-[`adapters/codex/config.toml`](./adapters/codex/config.toml) の `[mcp_servers.humanity]` を `~/.codex/config.toml` へ追記し、[`AGENTS.md`](./AGENTS.md) のルールを併用してください。
 
 ---
 

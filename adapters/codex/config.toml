@@ -2,7 +2,7 @@
 
 [mcp_servers.humanity]
 command = "uv"
-args = ["--directory", "PATH_TO_HUMANITY_PLUGIN", "run", "--package", "humanity-mcp", "humanity-mcp"]
+args = ["--directory", "PATH_TO_HUMANITY_PLUGIN", "run", "--frozen", "--package", "humanity-mcp", "humanity-mcp"]
 
 [mcp_servers.humanity.env]
 HUMANITY_ENABLE_MEMORY = "true"

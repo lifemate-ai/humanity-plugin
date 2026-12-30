@@ -1,0 +1,30 @@
+{
+  "name": "humanity",
+  "version": "0.1.0",
+  "description": "Social intelligence, Theory of Mind response auditing, anti-tunnel-vision blind refutation gates, and optional associative memory for coding and creative AI agents.",
+  "author": {
+    "name": "LifeMate AI",
+    "url": "https://github.com/lifemate-ai"
+  },
+  "homepage": "https://github.com/lifemate-ai/humanity-plugin",
+  "repository": "https://github.com/lifemate-ai/humanity-plugin",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./adapters/codex/mcp.json",
+  "interface": {
+    "displayName": "Humanity",
+    "shortDescription": "Social intelligence, ToM auditing, and blind refutation gates",
+    "longDescription": "Collaborative social intelligence, Theory of Mind response auditing, anti-tunnel-vision blind refutation gates, and optional associative memory for coding and creative AI agents.",
+    "developerName": "LifeMate AI",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"]
+  },
+  "keywords": [
+    "sociality",
+    "theory-of-mind",
+    "refutation",
+    "anti-tunnel-vision",
+    "memory",
+    "mcp"
+  ]
+}

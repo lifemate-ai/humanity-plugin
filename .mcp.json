@@ -6,6 +6,7 @@
         "run",
         "--directory",
         "${CLAUDE_PLUGIN_ROOT}",
+        "--frozen",
         "--package",
         "humanity-mcp",
         "humanity-mcp"

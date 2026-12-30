@@ -3,15 +3,15 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "uv run --package humanity-hooks --no-sync humanity-hook agy pre-invocation",
-        "timeout": 5
+        "command": "uv run --frozen --package humanity-hooks humanity-hook agy pre-invocation",
+        "timeout": 15
       }
     ],
     "Stop": [
       {
         "type": "command",
-        "command": "uv run --package humanity-hooks --no-sync humanity-hook agy stop",
-        "timeout": 5
+        "command": "uv run --frozen --package humanity-hooks humanity-hook agy stop",
+        "timeout": 15
       }
     ]
   }
