@@ -11,7 +11,32 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from .storage import HumanityDB, from_json, new_id, to_json, utc_now
+from humanity_core.storage import HumanityDB, from_json, new_id, to_json, utc_now
+
+MEMORY_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS memories (
+    id TEXT PRIMARY KEY,
+    person_id TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'observation',
+    content TEXT NOT NULL,
+    tags_json TEXT NOT NULL DEFAULT '[]',
+    salience REAL NOT NULL DEFAULT 0.6,
+    activation_count INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    last_accessed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_memories_person_kind
+    ON memories (person_id, kind, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS memory_links (
+    source_id TEXT NOT NULL,
+    target_id TEXT NOT NULL,
+    link_type TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (source_id, target_id, link_type)
+);
+"""
 
 WORD_RE = re.compile(r"[A-Za-z0-9_]+|[\u3040-\u30ff\u4e00-\u9fff]+", re.UNICODE)
 
@@ -47,6 +72,7 @@ class MemoryStore:
 
     def __init__(self, db: HumanityDB) -> None:
         self.db = db
+        self.db.executescript(MEMORY_SCHEMA_SQL)
 
     def remember(
         self,

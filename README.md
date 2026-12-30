@@ -42,26 +42,29 @@ flowchart LR
     T --> Out[Verified Response]
 ```
 
-| Module | Responsibility | Optional? |
-|---|---|---|
-| `social.py` | Bilingual (EN/JA) collaborative pragmatics, dissatisfaction vs. explicit-abort discrimination, open commitments, non-negotiables, person models | Core |
-| `tom.py` | Perspective-taking (`humanity_tom_check`) + draft response/option anti-pattern auditor (`premature_abandonment_option`, `premature_victory_claim`, `sycophantic_groveling`) | Core |
-| `refutation.py` | Anti-tunnel-vision verification loop (`humanity_start_review` → context-stripped `humanity_prepare_blind_refutation` → `humanity_record_refutation` → `humanity_evaluate_readiness`) + overthinking escalation | Core |
-| `memory.py` | Pure-Python SQLite associative memory with Global Workspace competition (`relevance + novelty + prediction_error + salience - redundancy`) and divergent recall for past rejection criteria | Optional (`HUMANITY_ENABLE_MEMORY=true\|false`) |
-| `hooks.py` | Fast fail-open lifecycle hooks for Antigravity (`PreInvocation`, `Stop`) and Claude Code (`UserPromptSubmit`, `Stop`) | Harness adapter |
+| Package | Modules | Responsibility | Optional? |
+|---|---|---|---|
+| `packages/humanity-core` (`humanity_core`) | `social.py`, `tom.py`, `refutation.py`, `storage.py`, `runtime.py`, `config.py` | Bilingual (EN/JA) collaborative pragmatics, open commitments, Theory of Mind response/option auditor, blind refutation gate, shared SQLite WAL storage | Core |
+| `packages/humanity-memory` (`humanity_memory`) | `store.py` | Pure-Python SQLite associative memory with Global Workspace competition (`relevance + novelty + prediction_error + salience - redundancy`) and divergent recall for past rejection criteria | Optional (`HUMANITY_ENABLE_MEMORY=true\|false`) |
+| `packages/humanity-mcp` (`humanity_mcp`) | `server.py` | MCP server (`humanity-mcp`) exposing all social, ToM, refutation, and optional memory tools | MCP adapter |
+| `packages/humanity-hooks` (`humanity_hooks`) | `cli.py` | Fast fail-open lifecycle hook CLI (`humanity-hook`) for Antigravity (`PreInvocation`, `Stop`) and Claude Code (`UserPromptSubmit`, `Stop`) | Harness adapter |
 
 ---
 
 ## Quick Start
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
+This repository is structured as a **virtual `uv` workspace** (`packages/*`). Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+.
 
 ```bash
 git clone https://github.com/lifemate-ai/humanity-plugin.git
 cd humanity-plugin
-uv sync --extra dev
+uv sync --all-packages
 uv run pytest -v
 uv run ruff check .
+
+# Run individual workspace packages
+uv run --package humanity-mcp humanity-mcp
+uv run --package humanity-hooks humanity-hook agy pre-invocation
 ```
 
 ### Antigravity

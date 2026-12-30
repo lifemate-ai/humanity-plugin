@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from humanity_plugin.runtime import HumanityRuntime
+from humanity_core.runtime import HumanityRuntime
 
 
 def test_self_audit_cannot_bypass_blind_refutation(tmp_path: Path) -> None:

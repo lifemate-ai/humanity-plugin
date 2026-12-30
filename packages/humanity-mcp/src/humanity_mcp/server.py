@@ -10,8 +10,8 @@ try:
 except ImportError:  # pragma: no cover - compatibility with mcp<2
     from mcp.server.fastmcp import FastMCP as _MCPServer  # type: ignore[no-redef]
 
-from .config import HumanityConfig
-from .runtime import HumanityRuntime
+from humanity_core.config import HumanityConfig
+from humanity_core.runtime import HumanityRuntime
 
 INSTRUCTIONS = (
     "humanity-plugin is your collaborative social intelligence, Theory of Mind, and "

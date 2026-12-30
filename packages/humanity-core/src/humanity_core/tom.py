@@ -8,11 +8,10 @@ after the user rejects it).
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Protocol
 
 from pydantic import BaseModel, Field
 
-from .memory import MemoryStore
 from .social import SocialStore, analyze_utterance_signals
 
 ABANDONMENT_OPTION_PATTERNS: tuple[str, ...] = (
@@ -51,6 +50,21 @@ SYCOPHANTIC_PATTERNS: tuple[str, ...] = (
     "i am deeply sorry for everything",
     "please forgive me",
 )
+
+
+class MemoryReader(Protocol):
+    """Minimal recall interface so humanity-core stays decoupled from humanity-memory."""
+
+    def recall(
+        self,
+        *,
+        context: str,
+        person_id: str = "user",
+        n_results: int = 5,
+        kind_filter: str | None = None,
+        divergent: bool = False,
+        temperature: float = 0.7,
+    ) -> list[dict[str, Any]]: ...
 
 
 class AntiPatternFlag(BaseModel):
@@ -151,9 +165,9 @@ def audit_proposed_output(
 
 
 class TheoryOfMindEngine:
-    """Perspective-taking engine backed by SocialStore and optional MemoryStore."""
+    """Perspective-taking engine backed by SocialStore and optional MemoryReader."""
 
-    def __init__(self, social: SocialStore, memory: MemoryStore | None = None) -> None:
+    def __init__(self, social: SocialStore, memory: MemoryReader | None = None) -> None:
         self.social = social
         self.memory = memory
 

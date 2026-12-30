@@ -9,10 +9,24 @@ resolution-markers = [
     "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version == '3.14.*' and sys_platform != 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'win32'",
-    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform != 'win32'",
+]
+
+[manifest]
+members = [
+    "humanity-core",
+    "humanity-hooks",
+    "humanity-mcp",
+    "humanity-memory",
+]
+
+[manifest.dependency-groups]
+dev = [
+    { name = "pytest", specifier = ">=8.0.0" },
+    { name = "ruff", specifier = ">=0.8.0" },
 ]
 
 [[package]]
@@ -283,28 +297,58 @@ wheels = [
 ]
 
 [[package]]
-name = "humanity-plugin"
+name = "humanity-core"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "packages/humanity-core" }
 dependencies = [
-    { name = "mcp" },
     { name = "pydantic" },
 ]
 
-[package.optional-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.7.0" }]
+
+[[package]]
+name = "humanity-hooks"
+version = "0.1.0"
+source = { editable = "packages/humanity-hooks" }
+dependencies = [
+    { name = "humanity-core" },
+    { name = "humanity-memory" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "mcp", specifier = ">=1.2.0" },
-    { name = "pydantic", specifier = ">=2.7.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8.0" },
+    { name = "humanity-core", editable = "packages/humanity-core" },
+    { name = "humanity-memory", editable = "packages/humanity-memory" },
 ]
-provides-extras = ["dev"]
+
+[[package]]
+name = "humanity-mcp"
+version = "0.1.0"
+source = { editable = "packages/humanity-mcp" }
+dependencies = [
+    { name = "humanity-core" },
+    { name = "humanity-memory" },
+    { name = "mcp" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "humanity-core", editable = "packages/humanity-core" },
+    { name = "humanity-memory", editable = "packages/humanity-memory" },
+    { name = "mcp", specifier = ">=1.2.0" },
+]
+
+[[package]]
+name = "humanity-memory"
+version = "0.1.0"
+source = { editable = "packages/humanity-memory" }
+dependencies = [
+    { name = "humanity-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "humanity-core", editable = "packages/humanity-core" }]
 
 [[package]]
 name = "idna"

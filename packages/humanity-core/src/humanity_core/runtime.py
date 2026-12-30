@@ -4,13 +4,36 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, Protocol
 
 from .config import HumanityConfig
-from .memory import MemoryStore
 from .refutation import RefutationEngine
 from .social import SocialStore
 from .storage import HumanityDB
-from .tom import TheoryOfMindEngine
+from .tom import MemoryReader, TheoryOfMindEngine
+
+
+class MemoryStoreProtocol(MemoryReader, Protocol):
+    """Full optional memory store interface implemented by humanity-memory."""
+
+    def remember(
+        self,
+        *,
+        content: str,
+        kind: str = "observation",
+        person_id: str = "user",
+        tags: list[str] | None = None,
+        salience: float = 0.7,
+    ) -> dict[str, Any]: ...
+
+    def link(
+        self,
+        *,
+        source_id: str,
+        target_id: str,
+        link_type: str = "related_to",
+        note: str = "",
+    ) -> dict[str, str]: ...
 
 
 @dataclass(slots=True)
@@ -20,7 +43,7 @@ class HumanityRuntime:
     social: SocialStore
     tom: TheoryOfMindEngine
     refutation: RefutationEngine
-    memory: MemoryStore | None
+    memory: MemoryStoreProtocol | None
 
     @classmethod
     def create(
@@ -29,6 +52,7 @@ class HumanityRuntime:
         config: HumanityConfig | None = None,
         db_path: Path | str | None = None,
         enable_memory: bool | None = None,
+        memory: MemoryStoreProtocol | None = None,
     ) -> HumanityRuntime:
         cfg = config or HumanityConfig.from_env(db_path=db_path)
         if enable_memory is not None:
@@ -42,8 +66,15 @@ class HumanityRuntime:
             )
         db = HumanityDB(cfg.db_path)
         social = SocialStore(db)
-        memory = MemoryStore(db) if cfg.enable_memory else None
-        tom = TheoryOfMindEngine(social, memory)
+        resolved_memory: MemoryStoreProtocol | None = memory
+        if resolved_memory is None and cfg.enable_memory:
+            try:
+                from humanity_memory import MemoryStore
+            except ImportError:
+                resolved_memory = None
+            else:
+                resolved_memory = MemoryStore(db)
+        tom = TheoryOfMindEngine(social, resolved_memory)
         refutation = RefutationEngine(db, overthinking_patience=cfg.overthinking_patience)
         return cls(
             config=cfg,
@@ -51,7 +82,7 @@ class HumanityRuntime:
             social=social,
             tom=tom,
             refutation=refutation,
-            memory=memory,
+            memory=resolved_memory,
         )
 
     def close(self) -> None:

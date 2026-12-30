@@ -9,7 +9,7 @@ $dst = Join-Path $env:USERPROFILE '.gemini\config\plugins\humanity'
 Write-Host "Syncing uv environment in $src ..."
 Push-Location $src
 try {
-    & uv sync
+    & uv sync --all-packages
 } finally {
     Pop-Location
 }
@@ -33,7 +33,7 @@ $mcpCfg = @{
     mcpServers = @{
         humanity = @{
             command = 'uv'
-            args    = @('run', '--directory', $srcFwd, '--no-sync', 'humanity-mcp')
+            args    = @('run', '--directory', $srcFwd, '--package', 'humanity-mcp', '--no-sync', 'humanity-mcp')
             env     = @{
                 HUMANITY_ENABLE_MEMORY = $memFlag
             }
@@ -47,14 +47,14 @@ $hooksCfg = @{
         PreInvocation = @(
             @{
                 type    = 'command'
-                command = "uv run --directory `"$srcFwd`" --no-sync humanity-hook agy pre-invocation"
+                command = "uv run --directory `"$srcFwd`" --package humanity-hooks --no-sync humanity-hook agy pre-invocation"
                 timeout = 5
             }
         )
         Stop = @(
             @{
                 type    = 'command'
-                command = "uv run --directory `"$srcFwd`" --no-sync humanity-hook agy stop"
+                command = "uv run --directory `"$srcFwd`" --package humanity-hooks --no-sync humanity-hook agy stop"
                 timeout = 5
             }
         )

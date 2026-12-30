@@ -42,26 +42,29 @@ flowchart LR
     T --> Out[検証済み応答]
 ```
 
-| モジュール | 役割 | 任意切替 |
-|---|---|---|
-| `social.py` | 日英対応の共同作業シグナル検知、不満 vs 明示的中止の判別、未完了コミットメント・妥協禁止基準、人物モデル | コア（必須） |
-| `tom.py` | 視点取得（`humanity_tom_check`）＋ 応答・選択肢アンチパターン監査（`premature_abandonment_option`, `premature_victory_claim`, `sycophantic_groveling`） | コア（必須） |
-| `refutation.py` | 視野狭窄防止ループ（`humanity_start_review` → 無文脈 `humanity_prepare_blind_refutation` → `humanity_record_refutation` → `humanity_evaluate_readiness`）＋ 堂々巡り時の `ESCALATE_WITH_PLAN` | コア（必須） |
-| `memory.py` | 重い ML モデル不要の純 Python＋SQLite 連想記憶（Global Workspace 競合＋発散想起で過去の NG 基準や好みを想起） | 任意（`HUMANITY_ENABLE_MEMORY=true\|false`） |
-| `hooks.py` | Antigravity（`PreInvocation`, `Stop`）および Claude Code（`UserPromptSubmit`, `Stop`）向け軽量フック | ハーネス連携 |
+| パッケージ | モジュール | 役割 | 任意切替 |
+|---|---|---|---|
+| `packages/humanity-core` (`humanity_core`) | `social.py`, `tom.py`, `refutation.py`, `storage.py`, `runtime.py`, `config.py` | 日英対応の共同作業シグナル検知、未完了コミットメント、心の理論（ToM）応答監査、無文脈反証ゲート、共有 SQLite WAL ストレージ | コア（必須） |
+| `packages/humanity-memory` (`humanity_memory`) | `store.py` | 重い ML モデル不要の純 Python＋SQLite 連想記憶（Global Workspace 競合＋発散想起で過去の NG 基準や好みを想起） | 任意（`HUMANITY_ENABLE_MEMORY=true\|false`） |
+| `packages/humanity-mcp` (`humanity_mcp`) | `server.py` | 全ツールを公開する MCP サーバー（`humanity-mcp`） | MCP アダプタ |
+| `packages/humanity-hooks` (`humanity_hooks`) | `cli.py` | Antigravity（`PreInvocation`, `Stop`）および Claude Code（`UserPromptSubmit`, `Stop`）向け軽量フック CLI（`humanity-hook`） | ハーネス連携 |
 
 ---
 
 ## クイックスタート
 
-[uv](https://docs.astral.sh/uv/) と Python 3.11 以上が必要です。
+このリポジトリは **仮想 `uv` workspace**（`packages/*`）として構成されています。[uv](https://docs.astral.sh/uv/) と Python 3.11 以上が必要です。
 
 ```bash
 git clone https://github.com/lifemate-ai/humanity-plugin.git
 cd humanity-plugin
-uv sync --extra dev
+uv sync --all-packages
 uv run pytest -v
 uv run ruff check .
+
+# 各ワークスペースパッケージの個別実行
+uv run --package humanity-mcp humanity-mcp
+uv run --package humanity-hooks humanity-hook agy pre-invocation
 ```
 
 ### Antigravity

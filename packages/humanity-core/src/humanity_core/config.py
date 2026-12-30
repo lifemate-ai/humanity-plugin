@@ -1,4 +1,4 @@
-"""Configuration helpers for humanity-plugin."""
+"""Configuration helpers for humanity-core."""
 
 from __future__ import annotations
 

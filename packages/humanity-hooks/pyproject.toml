@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "humanity-hooks"
+version = "0.1.0"
+description = "Fast fail-open lifecycle hook CLI for Antigravity and Claude Code backed by humanity-core."
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "humanity-core",
+    "humanity-memory",
+]
+
+[project.scripts]
+humanity-hook = "humanity_hooks.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/humanity_hooks"]

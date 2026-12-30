@@ -2,7 +2,14 @@
   "mcpServers": {
     "humanity": {
       "command": "uv",
-      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "humanity-mcp"],
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--package",
+        "humanity-mcp",
+        "humanity-mcp"
+      ],
       "env": {
         "HUMANITY_ENABLE_MEMORY": "true"
       }

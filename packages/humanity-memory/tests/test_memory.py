@@ -1,13 +1,12 @@
-"""Tests for optional lightweight associative memory & toggle behavior."""
+"""Tests for optional lightweight associative memory & standalone schema initialization."""
 
 from __future__ import annotations
 
-import asyncio
 from pathlib import Path
 
-from humanity_plugin.config import HumanityConfig
-from humanity_plugin.runtime import HumanityRuntime
-from humanity_plugin.server import build_mcp
+from humanity_core.runtime import HumanityRuntime
+from humanity_core.storage import HumanityDB
+from humanity_memory import MemoryStore
 
 
 def test_memory_japanese_recall_and_divergent_competition(tmp_path: Path) -> None:
@@ -40,17 +39,13 @@ def test_memory_japanese_recall_and_divergent_competition(tmp_path: Path) -> Non
         rt.close()
 
 
-def test_memory_can_be_disabled_cleanly(tmp_path: Path) -> None:
-    cfg_off = HumanityConfig(db_path=tmp_path / "off.db", enable_memory=False)
-    mcp_off = build_mcp(cfg_off)
-    names_off = {t.name for t in asyncio.run(mcp_off.list_tools())}
-    assert "humanity_tom_check" in names_off
-    assert "humanity_prepare_blind_refutation" in names_off
-    assert "humanity_remember" not in names_off
-    assert "humanity_recall" not in names_off
-
-    cfg_on = HumanityConfig(db_path=tmp_path / "on.db", enable_memory=True)
-    mcp_on = build_mcp(cfg_on)
-    names_on = {t.name for t in asyncio.run(mcp_on.list_tools())}
-    assert "humanity_remember" in names_on
-    assert "humanity_recall_divergent" in names_on
+def test_memory_store_initializes_its_own_schema_on_core_db(tmp_path: Path) -> None:
+    db = HumanityDB(tmp_path / "standalone.db")
+    try:
+        store = MemoryStore(db)
+        rec = store.remember(content="Never regress core geometry", kind="rejection_criterion")
+        hits = store.recall(context="geometry")
+        assert len(hits) == 1
+        assert hits[0]["id"] == rec["id"]
+    finally:
+        db.close()

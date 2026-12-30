@@ -18,7 +18,7 @@ import sys
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from .runtime import HumanityRuntime
+    from humanity_core.runtime import HumanityRuntime
 
 
 def _build_turn_reminder(rt: HumanityRuntime, *, text: str, conversation_id: str) -> str:
@@ -158,7 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    raw = sys.stdin.read().strip()
+    raw = sys.stdin.read().lstrip("\ufeff").strip()
     try:
         payload = json.loads(raw) if raw else {}
     except json.JSONDecodeError:
@@ -193,8 +193,8 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.flush()
         return 0
 
-    from .config import HumanityConfig
-    from .runtime import HumanityRuntime
+    from humanity_core.config import HumanityConfig
+    from humanity_core.runtime import HumanityRuntime
 
     rt = HumanityRuntime.create(config=HumanityConfig.from_env())
     try:

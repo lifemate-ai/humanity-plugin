@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from humanity_plugin.runtime import HumanityRuntime
-from humanity_plugin.social import analyze_utterance_signals
+from humanity_core.runtime import HumanityRuntime
+from humanity_core.social import analyze_utterance_signals
 
 
 def test_dissatisfaction_vs_explicit_abort_discrimination() -> None:

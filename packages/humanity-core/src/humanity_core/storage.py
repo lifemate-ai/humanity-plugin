@@ -1,4 +1,4 @@
-"""Shared SQLite WAL storage layer for humanity-plugin."""
+"""Shared SQLite WAL storage layer for humanity-plugin packages."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-SCHEMA_SQL = """
+CORE_SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS social_events (
     id TEXT PRIMARY KEY,
     conversation_id TEXT NOT NULL DEFAULT '',
@@ -70,29 +70,6 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 CREATE INDEX IF NOT EXISTS idx_reviews_conv_status
     ON reviews (conversation_id, status, updated_at DESC);
-
-CREATE TABLE IF NOT EXISTS memories (
-    id TEXT PRIMARY KEY,
-    person_id TEXT NOT NULL,
-    kind TEXT NOT NULL DEFAULT 'observation',
-    content TEXT NOT NULL,
-    tags_json TEXT NOT NULL DEFAULT '[]',
-    salience REAL NOT NULL DEFAULT 0.6,
-    activation_count INTEGER NOT NULL DEFAULT 0,
-    created_at TEXT NOT NULL,
-    last_accessed_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_memories_person_kind
-    ON memories (person_id, kind, created_at DESC);
-
-CREATE TABLE IF NOT EXISTS memory_links (
-    source_id TEXT NOT NULL,
-    target_id TEXT NOT NULL,
-    link_type TEXT NOT NULL,
-    note TEXT NOT NULL DEFAULT '',
-    created_at TEXT NOT NULL,
-    PRIMARY KEY (source_id, target_id, link_type)
-);
 """
 
 
@@ -118,7 +95,7 @@ def from_json(raw: str | None, default: Any) -> Any:
 
 
 class HumanityDB:
-    """Thread-safe SQLite WAL database shared by all humanity-plugin modules."""
+    """Thread-safe SQLite WAL database shared by all humanity-plugin packages."""
 
     def __init__(self, db_path: Path | str) -> None:
         self.path = Path(db_path)
@@ -134,7 +111,13 @@ class HumanityDB:
             self._conn.execute("PRAGMA journal_mode=WAL;")
             self._conn.execute("PRAGMA busy_timeout=5000;")
             self._conn.execute("PRAGMA foreign_keys=ON;")
-            self._conn.executescript(SCHEMA_SQL)
+            self._conn.executescript(CORE_SCHEMA_SQL)
+            self._conn.commit()
+
+    def executescript(self, sql: str) -> None:
+        """Apply an extension DDL script (e.g., from humanity-memory) atomically."""
+        with self._lock:
+            self._conn.executescript(sql)
             self._conn.commit()
 
     def execute(self, sql: str, params: tuple[Any, ...] = ()) -> sqlite3.Cursor:

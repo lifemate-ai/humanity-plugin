@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --directory \"${CLAUDE_PLUGIN_ROOT}\" --no-sync humanity-hook claude user-prompt-submit",
+            "command": "uv run --directory \"${CLAUDE_PLUGIN_ROOT}\" --package humanity-hooks --no-sync humanity-hook claude user-prompt-submit",
             "timeout": 5
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --directory \"${CLAUDE_PLUGIN_ROOT}\" --no-sync humanity-hook claude stop",
+            "command": "uv run --directory \"${CLAUDE_PLUGIN_ROOT}\" --package humanity-hooks --no-sync humanity-hook claude stop",
             "timeout": 5
           }
         ]
