@@ -1,0 +1,17 @@
+{
+  "name": "humanity",
+  "displayName": "Humanity Plugin",
+  "version": "0.1.0",
+  "description": "Collaborative social intelligence, Theory of Mind response auditing, anti-tunnel-vision blind refutation gates, and optional associative memory for coding and creative AI agents.",
+  "author": {
+    "name": "LifeMate AI",
+    "url": "https://github.com/lifemate-ai"
+  },
+  "homepage": "https://github.com/lifemate-ai/humanity-plugin",
+  "repository": "https://github.com/lifemate-ai/humanity-plugin",
+  "suggestedPrompts": [
+    "Register our active goal and non-negotiable quality criteria in humanity-plugin",
+    "Run a blind refutation check on the latest output before reporting results",
+    "Audit my draft response and options with humanity_tom_check"
+  ]
+}

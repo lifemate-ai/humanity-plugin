@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "humanity": {
+      "command": "uv",
+      "args": ["run", "humanity-mcp"],
+      "env": {
+        "HUMANITY_ENABLE_MEMORY": "true"
+      }
+    }
+  }
+}

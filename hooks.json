@@ -1,0 +1,18 @@
+{
+  "humanity-social-and-refutation": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "uv run --no-sync humanity-hook agy pre-invocation",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "uv run --no-sync humanity-hook agy stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

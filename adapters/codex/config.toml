@@ -1,0 +1,9 @@
+# Drop-in snippet for ~/.codex/config.toml (replace PATH_TO_HUMANITY_PLUGIN with your checkout path)
+
+[mcp_servers.humanity]
+command = "uv"
+args = ["--directory", "PATH_TO_HUMANITY_PLUGIN", "run", "humanity-mcp"]
+
+[mcp_servers.humanity.env]
+HUMANITY_ENABLE_MEMORY = "true"
+# Set to "false" if you already use an external memory server (e.g. embodied-codex memory-mcp)
